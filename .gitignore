@@ -1,0 +1,9 @@
+# Official PDF/HWP sources are metadata-only
+*.pdf
+*.PDF
+*.hwp
+*.HWP
+
+# Official PDF/HWP/ZIP sources are metadata-only
+*.zip
+*.ZIP

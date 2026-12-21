@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/csaprepo/schemas/service.schema.json",
+  "title": "Public CSAP certified service metadata",
+  "type": "object",
+  "required": [
+    "provider_name",
+    "certificate_number",
+    "certification_scope",
+    "service_name",
+    "maintenance_status",
+    "source_page",
+    "source_url",
+    "collected_at"
+  ],
+  "properties": {
+    "service_name": { "type": "string", "minLength": 1 },
+    "provider_name": { "type": "string", "minLength": 1 },
+    "certification_scope": { "type": "string", "minLength": 1 },
+    "service_type": { "type": ["string", "null"] },
+    "grade": { "type": ["string", "null"] },
+    "certificate_number": { "type": "string", "minLength": 1 },
+    "valid_from": { "type": ["string", "null"], "format": "date" },
+    "valid_until": { "type": ["string", "null"], "format": "date" },
+    "maintenance_status": { "type": "string" },
+    "source_page": { "type": "string", "format": "uri" },
+    "source_url": { "type": "string", "format": "uri" },
+    "collected_at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}
