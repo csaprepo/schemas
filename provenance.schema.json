@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/csaprepo/schemas/main/provenance.schema.json",
+  "title": "CSAP services collection provenance",
+  "type": "object",
+  "required": [
+    "source_url",
+    "collected_at",
+    "query",
+    "advertised_total",
+    "records_collected",
+    "pages_advertised",
+    "pages_collected",
+    "collector",
+    "outputs"
+  ],
+  "properties": {
+    "source_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "collected_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "query": {
+      "type": "object",
+      "required": ["year", "search_option", "keyword"],
+      "properties": {
+        "year": {
+          "type": ["string", "null"]
+        },
+        "search_option": {
+          "type": "string",
+          "enum": ["0", "1", "2", "3"]
+        },
+        "keyword": {
+          "type": ["string", "null"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "advertised_total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "records_collected": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "pages_advertised": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "pages_collected": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "collector": {
+      "type": "object",
+      "required": ["name", "version", "python"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "python": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "outputs": {
+      "type": "object",
+      "required": ["services.json", "services.csv"],
+      "properties": {
+        "services.json": {
+          "$ref": "#/$defs/output"
+        },
+        "services.csv": {
+          "$ref": "#/$defs/output"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "output": {
+      "type": "object",
+      "required": ["bytes", "sha256"],
+      "properties": {
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

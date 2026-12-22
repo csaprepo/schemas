@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/csaprepo/schemas/main/services.schema.json",
+  "title": "CSAP certified services dataset",
+  "description": "The complete array stored in services/data/services.json.",
+  "type": "array",
+  "items": {
+    "$ref": "service.schema.json"
+  }
+}
